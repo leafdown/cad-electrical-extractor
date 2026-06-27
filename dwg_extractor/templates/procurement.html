@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+@page { size: A4; margin: 15mm; }
+body { font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif; font-size: 11pt; color: #1a1a1a; line-height: 1.6; }
+h1 { text-align: center; font-size: 18pt; border-bottom: 3px solid #1a56db; padding-bottom: 8px; margin-bottom: 4px; }
+h2 { font-size: 14pt; color: #1a56db; border-bottom: 1px solid #ddd; padding-bottom: 4px; margin-top: 24px; }
+h3 { font-size: 12pt; color: #333; margin-top: 14px; margin-bottom: 6px; }
+p.subtitle { text-align: center; color: #666; font-size: 9pt; margin-top: 0; margin-bottom: 16px; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 14px 0; font-size: 9.5pt; }
+th { background: #1a56db; color: white; padding: 6px 8px; text-align: left; font-weight: bold; }
+td { padding: 4px 8px; border-bottom: 1px solid #e5e7eb; }
+tr:nth-child(even) { background: #f8fafc; }
+.warning { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 8px 12px; margin: 12px 0; font-size: 9pt; }
+.note { background: #e0f2fe; border-left: 4px solid #0ea5e9; padding: 8px 12px; margin: 8px 0; font-size: 9pt; }
+.section-desc { color: #6b7280; font-size: 9pt; margin-bottom: 6px; }
+.page-break { page-break-before: always; }
+.alt { color: #6b7280; font-size: 8.5pt; }
+</style>
+</head>
+<body>
+
+<h1>${title}</h1>
+<p class="subtitle">提取自：${filename} ｜ 图纸版本：${dwg_version} ｜ 生成日期：${date}</p>
+
+<div class="warning">
+⚠️ <b>重要声明：</b>此清单基于 DWG 图纸自动提取，仅供参考。图纸明确说明"所选设备型号仅供参考，招标所确定的设备规格不应低于设计图纸要求"。实际采购前请与设计单位确认。
+</div>
+
+${sections}
+
+<br>
+<p style="text-align:center; color:#9ca3af; font-size:8pt;">— 清单由 DWG Electrical Extractor 自动提取生成，仅供参考 —</p>
+
+</body>
+</html>
