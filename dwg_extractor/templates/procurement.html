@@ -3,21 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <style>
-@page { size: A4; margin: 15mm; }
-body { font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif; font-size: 11pt; color: #1a1a1a; line-height: 1.6; }
-h1 { text-align: center; font-size: 18pt; border-bottom: 3px solid #1a56db; padding-bottom: 8px; margin-bottom: 4px; }
-h2 { font-size: 14pt; color: #1a56db; border-bottom: 1px solid #ddd; padding-bottom: 4px; margin-top: 24px; }
-h3 { font-size: 12pt; color: #333; margin-top: 14px; margin-bottom: 6px; }
-p.subtitle { text-align: center; color: #666; font-size: 9pt; margin-top: 0; margin-bottom: 16px; }
-table { width: 100%; border-collapse: collapse; margin: 8px 0 14px 0; font-size: 9.5pt; }
-th { background: #1a56db; color: white; padding: 6px 8px; text-align: left; font-weight: bold; }
-td { padding: 4px 8px; border-bottom: 1px solid #e5e7eb; }
-tr:nth-child(even) { background: #f8fafc; }
-.warning { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 8px 12px; margin: 12px 0; font-size: 9pt; }
-.note { background: #e0f2fe; border-left: 4px solid #0ea5e9; padding: 8px 12px; margin: 8px 0; font-size: 9pt; }
-.section-desc { color: #6b7280; font-size: 9pt; margin-bottom: 6px; }
+@page { size: A4; margin: 12mm; }
+body { font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif; font-size: 10pt; color: #1a1a1a; line-height: 1.55; }
+h1 { text-align: center; font-size: 16pt; border-bottom: 3px solid #1a56db; padding-bottom: 6px; margin-bottom: 2px; }
+h2 { font-size: 12.5pt; color: #1a56db; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin-top: 18px; }
+h3 { font-size: 11pt; color: #334155; margin-top: 10px; margin-bottom: 4px; }
+p.subtitle { text-align: center; color: #64748b; font-size: 8pt; margin: 0 0 12px 0; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 12px 0; font-size: 8.5pt; }
+th { background: #1a56db; color: white; padding: 5px 6px; text-align: left; font-weight: 600; }
+td { padding: 3px 6px; border-bottom: 1px solid #e2e8f0; }
+tr:nth-child(even) { background: #f1f5f9; }
+.warning { background: #fef9c3; border-left: 4px solid #eab308; padding: 6px 10px; margin: 10px 0; font-size: 8.5pt; border-radius: 0 4px 4px 0; }
+.note { background: #dbeafe; border-left: 4px solid #3b82f6; padding: 6px 10px; margin: 8px 0; font-size: 8.5pt; border-radius: 0 4px 4px 0; }
+.section-desc { color: #64748b; font-size: 8pt; margin-bottom: 4px; }
 .page-break { page-break-before: always; }
-.alt { color: #6b7280; font-size: 8.5pt; }
+.alt-brand { color: #94a3b8; font-size: 7.5pt; }
+.summary-row { font-weight: 600; background: #dbeafe !important; }
 </style>
 </head>
 <body>
@@ -25,14 +26,27 @@ tr:nth-child(even) { background: #f8fafc; }
 <h1>${title}</h1>
 <p class="subtitle">提取自：${filename} ｜ 图纸版本：${dwg_version} ｜ 生成日期：${date}</p>
 
+${summary_box}
+
 <div class="warning">
-⚠️ <b>重要声明：</b>此清单基于 DWG 图纸自动提取，仅供参考。图纸明确说明"所选设备型号仅供参考，招标所确定的设备规格不应低于设计图纸要求"。实际采购前请与设计单位确认。
+⚠️ <b>重要声明：</b>此清单基于 DWG 图纸自动提取，型号仅供参考。图纸注明"所选设备型号仅供参考，招标所确定的设备规格不应低于设计图纸的要求"。实际采购前请与设计单位确认。
 </div>
 
 ${sections}
 
-<br>
-<p style="text-align:center; color:#9ca3af; font-size:8pt;">— 清单由 DWG Electrical Extractor 自动提取生成，仅供参考 —</p>
+${models_section}
+
+<div class="page-break"></div>
+<h2>注意事项</h2>
+<div class="warning">
+<b>1. 型号仅供参考</b> — 图纸注明"所选设备型号仅供参考，招标所确定的设备规格不应低于设计图纸的要求"。<br><br>
+<b>2. 消防产品</b> — 所有消防相关设备需具备 <b>3C 强制性认证</b>及消防产品合格评定中心检验报告。<br><br>
+<b>3. 线缆要求</b> — 电线阻燃级别 B1 级，电缆阻燃级别 B1 级；消防干线采用矿物绝缘电缆（BTLY型）。<br><br>
+<b>4. 系统图</b> — 配电箱内部配置需查看系统图，本清单仅基于平面图提取。<br><br>
+<b>5. 建议</b> — 将此清单交给电气施工方或设计院进行最终确认后再采购。
+</div>
+
+<p style="text-align:center; color:#94a3b8; font-size:7pt; margin-top: 20px;">— 由 DWG Electrical Extractor 自动生成，仅供参考 —</p>
 
 </body>
 </html>
